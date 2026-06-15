@@ -2,12 +2,34 @@
 
 contact = {}
 
+def save_contact():
+    file = open("contact.txt","w")
+    for name, num in contact.items():
+        file.write(f"{name},{num}\n")
+
+    file.close()
+
+def load_contact():
+    try:
+        file = open("contact.txt","r")
+        for line in file:
+            name, num = line.strip().split(",")
+            contact[name] = num
+
+        file.close()
+
+    except FileNotFoundError:
+        pass
+
+    
+
 
 def add_contact():
 
     name = input("Enter the name you want to save:")
     num = input("Enter the number:")
     contact[name] = num
+    save_contact()
     print("Contact added successfully")
 
 def view_contact():
@@ -36,11 +58,13 @@ def update_contact():
             new_name = input("Enter the New Name:")
             contact[new_name] = contact[name]
             del contact[name]
+            save_contact()
             print("Name Updated Successfully")
 
         elif edit == "2":
             new_num = input("Enter the New Number:")
             contact[name] = new_num
+            save_contact()
             print("Number Updated Successfully")
 
         else:
@@ -50,11 +74,13 @@ def delete_contact():
     name = input("Enter the name you want to delete:")
     if name in contact:
         del contact[name]
+        save_contact()
         print("Contact deleted successfully")
 
     else:
         print('NO contact found')
     
+load_contact()
 
 while True:
 
